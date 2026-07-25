@@ -11,19 +11,18 @@ import { AuthService } from '../../core/services/auth.service';
 import { Router } from '@angular/router';
 
 @Component({
-  selector: 'app-dashboard-layout',
-  standalone: true,
-  imports: [
-    CommonModule,
-    RouterModule,
-    MatIconModule,
-    MatButtonModule,
-    MatListModule,
-    MatSidenavModule,
-    MatToolbarModule
-  ],
-  templateUrl: './dashboard-layout.component.html',
-  styleUrls: ['./dashboard-layout.component.scss']
+    selector: 'app-dashboard-layout',
+    imports: [
+        CommonModule,
+        RouterModule,
+        MatIconModule,
+        MatButtonModule,
+        MatListModule,
+        MatSidenavModule,
+        MatToolbarModule
+    ],
+    templateUrl: './dashboard-layout.component.html',
+    styleUrls: ['./dashboard-layout.component.scss']
 })
 export class DashboardLayoutComponent {
   public isSidebarOpen = true;

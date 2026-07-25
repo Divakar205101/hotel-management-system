@@ -6,11 +6,10 @@ import { MatGridListModule } from '@angular/material/grid-list';
 import { DashboardLayoutComponent } from './dashboard-layout.component';
 
 @Component({
-  selector: 'app-dashboard',
-  standalone: true,
-  imports: [CommonModule, MatCardModule, MatIconModule, MatGridListModule, DashboardLayoutComponent],
-  templateUrl: './dashboard.component.html',
-  styleUrls: ['./dashboard.component.scss']
+    selector: 'app-dashboard',
+    imports: [CommonModule, MatCardModule, MatIconModule, MatGridListModule, DashboardLayoutComponent],
+    templateUrl: './dashboard.component.html',
+    styleUrls: ['./dashboard.component.scss']
 })
 export class DashboardComponent {
   public readonly cards = [
