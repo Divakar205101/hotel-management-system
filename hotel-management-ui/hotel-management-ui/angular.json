@@ -65,10 +65,10 @@
           "builder": "@angular-devkit/build-angular:dev-server",
           "configurations": {
             "production": {
-              "browserTarget": "hotel-management-ui:build:production"
+              "buildTarget": "hotel-management-ui:build:production"
             },
             "development": {
-              "browserTarget": "hotel-management-ui:build:development"
+              "buildTarget": "hotel-management-ui:build:development"
             }
           },
           "defaultConfiguration": "development"
@@ -76,7 +76,7 @@
         "extract-i18n": {
           "builder": "@angular-devkit/build-angular:extract-i18n",
           "options": {
-            "browserTarget": "hotel-management-ui:build"
+            "buildTarget": "hotel-management-ui:build"
           }
         },
         "test": {
