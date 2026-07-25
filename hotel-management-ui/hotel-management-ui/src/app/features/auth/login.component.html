@@ -1,0 +1,43 @@
+<div class="login-page">
+  <div class="login-card-wrapper">
+    <mat-card class="login-card shadow-lg">
+      <mat-card-header class="mb-3">
+        <div class="text-center w-100">
+          <h2 class="fw-bold mb-1">Welcome back</h2>
+          <p class="text-muted mb-0">Sign in to your Hotel Management account</p>
+        </div>
+      </mat-card-header>
+
+      <mat-card-content>
+        <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" novalidate>
+          <mat-form-field appearance="outline" class="w-100 mb-3">
+            <mat-label>Email</mat-label>
+            <input matInput formControlName="email" type="email" autocomplete="email" placeholder="admin@gmail.com" />
+            <mat-icon matSuffix>email</mat-icon>
+            <mat-error *ngIf="loginForm.get('email')?.hasError('required')">Email is required.</mat-error>
+            <mat-error *ngIf="loginForm.get('email')?.hasError('email')">Please enter a valid email address.</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="w-100 mb-2">
+            <mat-label>Password</mat-label>
+            <input matInput formControlName="password" [type]="hidePassword ? 'password' : 'text'" autocomplete="current-password" />
+            <button mat-icon-button matSuffix type="button" (click)="hidePassword = !hidePassword" [attr.aria-label]="hidePassword ? 'Show password' : 'Hide password'">
+              <mat-icon>{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+            </button>
+            <mat-error *ngIf="loginForm.get('password')?.hasError('required')">Password is required.</mat-error>
+            <mat-error *ngIf="loginForm.get('password')?.hasError('minlength')">Password must be at least 6 characters.</mat-error>
+          </mat-form-field>
+
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <mat-checkbox formControlName="rememberMe">Remember me</mat-checkbox>
+          </div>
+
+          <button mat-flat-button color="primary" class="w-100 py-2" type="submit" [disabled]="isLoading">
+            <span *ngIf="!isLoading">Sign In</span>
+            <app-loading-spinner [show]="isLoading"></app-loading-spinner>
+          </button>
+        </form>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

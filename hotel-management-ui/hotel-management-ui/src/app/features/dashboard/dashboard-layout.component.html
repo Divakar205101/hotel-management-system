@@ -1,0 +1,59 @@
+<mat-sidenav-container class="dashboard-shell">
+  <mat-sidenav
+    class="dashboard-sidenav"
+    [mode]="'side'"
+    [opened]="isSidebarOpen"
+    [fixedInViewport]="true"
+    fixedTopGap="64"
+  >
+    <nav class="sidenav-content">
+      <div class="logo">
+        <h3>Hotel Admin</h3>
+      </div>
+
+      <mat-nav-list>
+        <a
+          mat-list-item
+          *ngFor="let item of menuItems"
+          [routerLink]="item.path"
+          routerLinkActive="active-menu"
+          [routerLinkActiveOptions]="{ exact: true }"
+        >
+          <mat-icon>{{ item.icon }}</mat-icon>
+          <span>{{ item.label }}</span>
+        </a>
+      </mat-nav-list>
+    </nav>
+  </mat-sidenav>
+
+  <mat-sidenav-content>
+    <mat-toolbar class="dashboard-toolbar" color="primary">
+      <button mat-icon-button (click)="toggleSidebar()" class="menu-toggle">
+        <mat-icon>menu</mat-icon>
+      </button>
+
+      <div class="toolbar-title">
+        <span>Hotel Dashboard</span>
+      </div>
+
+      <span class="toolbar-spacer"></span>
+
+      <div class="user-info">
+        <div class="user-meta">
+          <span class="user-email">{{ userEmail }}</span>
+          <span class="user-role">{{ userRole }}</span>
+        </div>
+        <button mat-button color="accent" (click)="logout()">Logout</button>
+      </div>
+    </mat-toolbar>
+
+    <main class="dashboard-main">
+      <ng-content></ng-content>
+      <router-outlet></router-outlet>
+    </main>
+
+    <footer class="dashboard-footer">
+      <span>© {{ currentYear }} Divakar Hotels</span>
+    </footer>
+  </mat-sidenav-content>
+</mat-sidenav-container>
