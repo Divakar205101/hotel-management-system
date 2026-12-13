@@ -1,0 +1,12 @@
+.room-search{
+  background:var(--surface);padding:14px;border-radius:12px;box-shadow:var(--shadow);display:flex;gap:12px;align-items:center
+}
+.room-search .form-control,.room-search .form-select{border-radius:10px;border:1px solid rgba(15,23,42,0.06);padding:10px}
+.room-search button{border-radius:10px}
+.room-search button{display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}.room-search button mat-icon{font-size:18px;width:18px;height:18px}.loading-message,.error-message{font-size:13px;flex-basis:100%}.loading-message{color:var(--muted)}.error-message{color:#b91c1c}
+.city-field{position:relative;flex:1;min-width:180px}.city-field>.form-control{width:100%}.city-suggestions{position:absolute;z-index:5;top:calc(100% + 4px);left:0;right:0;display:grid;background:#fff;border:1px solid #dbe3ef;border-radius:8px;box-shadow:0 8px 20px rgba(15,23,42,.12);overflow:hidden}.city-suggestions button{display:flex;justify-content:flex-start;align-items:baseline;gap:4px;width:100%;padding:10px 12px;border:0;border-radius:0;background:#fff;color:#0f172a;text-align:left;font-size:14px}.city-suggestions button:hover{background:#eff6ff}.city-suggestions small{margin-left:auto;color:#64748b}
+
+@media (max-width:900px){
+  .room-search{flex-direction:column;align-items:stretch}
+  .room-search .form-control,.room-search .form-select{width:100%}
+}

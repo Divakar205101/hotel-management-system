@@ -1,0 +1,37 @@
+<mat-card class="sidebar" [class.collapsed]="isCollapsed">
+  <div class="sidebar-top">
+    <div class="brand">
+      <span class="logo">HotelMS</span>
+      <button mat-icon-button class="toggle" type="button" (click)="isCollapsed = !isCollapsed"
+        [attr.aria-label]="isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'"
+        [attr.aria-expanded]="!isCollapsed" [matTooltip]="isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'">
+        <mat-icon fontSet="material-symbols-outlined">{{isCollapsed ? 'chevron_right' : 'chevron_left'}}</mat-icon>
+      </button>
+    </div>
+    <nav class="menu" aria-label="Customer navigation">
+      <ng-container *ngFor="let section of ['MAIN', 'PERSONAL', 'ACCOUNT']">
+        <div class="section-label">{{section}}</div>
+        <a *ngFor="let item of menu" [hidden]="item.section !== section" [routerLink]="item.path"
+          routerLinkActive="active" class="menu-item" [matTooltip]="isCollapsed ? item.label : ''"
+          matTooltipPosition="right">
+          <mat-icon fontSet="material-symbols-outlined">{{item.icon}}</mat-icon>
+          <span class="label">{{item.label}}</span>
+        </a>
+      </ng-container>
+    </nav>
+  </div>
+
+  <div class="bottom">
+    <div class="profile-block">
+      <div class="profile-avatar" aria-hidden="true"><mat-icon fontSet="material-symbols-outlined">person</mat-icon></div>
+      <div class="profile-info">
+        <span class="profile-name">{{ (currentUser$ | async)?.name || 'Guest' }}</span>
+        <span class="profile-role">{{ (currentUser$ | async)?.role || 'GUEST' }}</span>
+      </div>
+      <mat-icon class="profile-arrow" fontSet="material-symbols-outlined" aria-hidden="true">expand_more</mat-icon>
+    </div>
+    <button type="button" class="menu-item logout" matTooltip="Logout" [matTooltipDisabled]="!isCollapsed" (click)="logout($event)" (keydown.enter)="logout($event)" (keydown.space)="logout($event)">
+      <mat-icon fontSet="material-symbols-outlined">logout</mat-icon><span class="label">Logout</span>
+    </button>
+  </div>
+</mat-card>

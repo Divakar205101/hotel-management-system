@@ -1,0 +1,102 @@
+<main class="registration-page">
+  <section class="brand-panel" aria-label="Hotel Management System">
+    <div class="brand-content">
+      <span class="brand-eyebrow">A better stay starts here</span>
+      <h1>Hotel Management System</h1>
+      <p>Make yourself at home. Create an account and enjoy a smoother stay from the very first moment.</p>
+    </div>
+    <span class="brand-caption">Thoughtful stays. Exceptional moments.</span>
+  </section>
+
+  <section class="form-panel" aria-labelledby="registration-title">
+    <div class="card register-card">
+      <div class="card-body">
+        <header class="form-heading">
+          <span class="form-eyebrow">WELCOME</span>
+          <h2 id="registration-title">Create your account</h2>
+          <p>Enter your details to get started.</p>
+        </header>
+
+        @if (successMessage) {
+          <div class="alert alert-success" role="status" aria-live="polite">{{ successMessage }}</div>
+        }
+        @if (errorMessage) {
+          <div class="alert alert-danger" role="alert" aria-live="assertive">{{ errorMessage }}</div>
+        }
+
+        <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" novalidate>
+          <div class="field-grid">
+            <div class="form-field">
+              <label class="form-label" for="firstName">First Name</label>
+              <input id="firstName" type="text" class="form-control" formControlName="firstName"
+                placeholder="Enter your first name" autocomplete="given-name" required
+                [attr.aria-invalid]="f.firstName.invalid && (f.firstName.touched || submitted)"
+                aria-describedby="firstName-error" (input)="clearFeedback()">
+              @if (f.firstName.invalid && (f.firstName.touched || submitted)) {
+                <small class="field-error" id="firstName-error">A first name is required (100 characters max).</small>
+              }
+            </div>
+
+            <div class="form-field">
+              <label class="form-label" for="lastName">Last Name</label>
+              <input id="lastName" type="text" class="form-control" formControlName="lastName"
+                placeholder="Enter your last name" autocomplete="family-name" required
+                [attr.aria-invalid]="f.lastName.invalid && (f.lastName.touched || submitted)"
+                aria-describedby="lastName-error" (input)="clearFeedback()">
+              @if (f.lastName.invalid && (f.lastName.touched || submitted)) {
+                <small class="field-error" id="lastName-error">A last name is required (100 characters max).</small>
+              }
+            </div>
+
+            <div class="form-field">
+              <label class="form-label" for="email">Email</label>
+              <input id="email" type="email" class="form-control" formControlName="email"
+                placeholder="you@example.com" autocomplete="email" required
+                [attr.aria-invalid]="f.email.invalid && (f.email.touched || submitted)"
+                aria-describedby="email-error" (input)="clearFeedback()">
+              @if (f.email.invalid && (f.email.touched || submitted)) {
+                <small class="field-error" id="email-error">Enter a valid email address (150 characters max).</small>
+              }
+            </div>
+
+            <div class="form-field">
+              <label class="form-label" for="phoneNumber">Phone Number</label>
+              <input id="phoneNumber" type="tel" class="form-control" formControlName="phoneNumber"
+                placeholder="+1 555 123 4567" autocomplete="tel" required
+                [attr.aria-invalid]="f.phoneNumber.invalid && (f.phoneNumber.touched || submitted)"
+                aria-describedby="phoneNumber-error" (input)="clearFeedback()">
+              @if (f.phoneNumber.invalid && (f.phoneNumber.touched || submitted)) {
+                <small class="field-error" id="phoneNumber-error">Enter a valid phone number (7–20 characters).</small>
+              }
+            </div>
+
+            <div class="form-field password-field">
+              <label class="form-label" for="password">Password</label>
+              <input id="password" type="password" class="form-control" formControlName="password"
+                placeholder="At least 8 characters" autocomplete="new-password" required
+                [attr.aria-invalid]="f.password.invalid && (f.password.touched || submitted)"
+                aria-describedby="password-error" (input)="clearFeedback()">
+              @if (f.password.invalid && (f.password.touched || submitted)) {
+                <small class="field-error" id="password-error">Password must be 8–100 characters.</small>
+              }
+            </div>
+          </div>
+
+          <button class="btn btn-primary submit-button" type="submit" [disabled]="isLoading || !!successMessage">
+            @if (isLoading) {
+              <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+              <span>Creating account…</span>
+            } @else {
+              <span>Create Account</span>
+            }
+          </button>
+        </form>
+
+        <p class="login-prompt">
+          Already have an account?
+          <a routerLink="/login">Log in</a>
+        </p>
+      </div>
+    </div>
+  </section>
+</main>

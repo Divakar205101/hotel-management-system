@@ -1,0 +1,50 @@
+<main class="room-details">
+  <mat-spinner *ngIf="isLoading" diameter="40" aria-label="Loading room details"></mat-spinner>
+
+  <mat-card class="state-card" *ngIf="!isLoading && notFound">
+    <mat-icon>search_off</mat-icon>
+    <h1>Room not found</h1>
+    <p>We could not find the selected room type.</p>
+  </mat-card>
+
+  <mat-card class="state-card error" *ngIf="!isLoading && !notFound && errorMessage">
+    <mat-icon>error_outline</mat-icon>
+    <h1>Unable to load room</h1>
+    <p>{{errorMessage}}</p>
+  </mat-card>
+
+  <ng-container *ngIf="!isLoading && room && query">
+    <p class="eyebrow">ROOM DETAILS</p>
+    <section class="details-grid">
+      <mat-card class="image-card">
+        <img [src]="imageFor()" [alt]="room.roomType" (error)="useFallbackImage($event)">
+      </mat-card>
+      <mat-card class="details-card">
+        <p class="location"><mat-icon>location_on</mat-icon>{{room.location}}</p>
+        <h1>{{room.roomType}}</h1>
+        <h2>{{room.hotelName}}</h2>
+        <p class="description">{{room.description || 'A comfortable stay with everything you need for your visit.'}}</p>
+        <div class="facts">
+          <span><mat-icon>group</mat-icon>Maximum {{room.maxGuests}} guests</span>
+          <span><mat-icon>calendar_month</mat-icon>{{query.checkIn}} to {{query.checkOut}}</span>
+        </div>
+        <div class="amenities">
+          <mat-chip-set *ngIf="room.amenities.length; else noAmenities">
+            <mat-chip *ngFor="let amenity of room.amenities">{{amenity}}</mat-chip>
+          </mat-chip-set>
+          <ng-template #noAmenities><span class="muted">Amenities are not provided for this room yet.</span></ng-template>
+        </div>
+      </mat-card>
+    </section>
+
+    <mat-card class="stay-card">
+      <div><span class="label">Price per night</span><strong>{{room.pricePerNight | currency:'INR':'symbol':'1.0-0'}}</strong></div>
+      <div><span class="label">Number of nights</span><strong>{{numberOfNights}}</strong></div>
+      <div><span class="label">Estimated total</span><strong>{{estimatedTotal | currency:'INR':'symbol':'1.0-0'}}</strong></div>
+      <button mat-flat-button color="primary" type="button" [disabled]="isContinuing" (click)="continueBooking()">
+        <mat-icon>arrow_forward</mat-icon>{{isContinuing ? 'Checking availability...' : 'Continue Booking'}}
+      </button>
+    </mat-card>
+    <p class="note"><mat-icon>info</mat-icon>Pricing is informational. Availability and price will be verified again during booking.</p>
+  </ng-container>
+</main>

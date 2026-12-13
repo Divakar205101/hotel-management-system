@@ -1,0 +1,13 @@
+<div class="featured-grid">
+  <div *ngFor="let r of rooms" class="room-card card">
+    <div class="room-media"><img [src]="r.image" alt="room" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22240%22%3E%3Crect width=%22100%25%22 height=%22100%25%22 fill=%22%23eef2ff%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23728bd6%22 font-family=%22Inter,Arial%22 font-size=%2216%22%3ERoom Image%3C/text%3E%3C/svg%3E'"></div>
+    <div class="room-info">
+      <div class="room-title">{{r.name}}</div>
+      <div class="muted">₹{{r.price}} / night • {{r.capacity}} guests</div>
+      <div class="room-bottom">
+        <button class="btn btn-outline-primary btn-sm">View Details</button>
+        <button class="fav">♥</button>
+      </div>
+    </div>
+  </div>
+</div>

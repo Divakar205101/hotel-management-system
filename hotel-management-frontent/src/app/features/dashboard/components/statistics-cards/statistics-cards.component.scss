@@ -1,0 +1,7 @@
+.stats-grid{display:flex;gap:12px;align-items:stretch}
+.stat-chip{display:flex;align-items:center;gap:12px;padding:14px 18px;border-radius:12px}
+.stat-chip .icon{background:rgba(37,99,235,0.06);padding:10px;border-radius:10px;font-size:18px}
+.stat-chip .value{font-size:20px;font-weight:800;color:var(--primary)}
+.stat-chip .label{color:var(--muted);font-size:13px}
+
+@media (max-width:800px){.stats-grid{flex-direction:column;gap:10px}}

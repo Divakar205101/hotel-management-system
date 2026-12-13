@@ -1,0 +1,51 @@
+<main class="checkout-page">
+  <mat-spinner *ngIf="isLoading" diameter="40" aria-label="Loading booking hold"></mat-spinner>
+
+  <mat-card class="state-card error" *ngIf="!isLoading && errorMessage">
+    <mat-icon>error_outline</mat-icon>
+    <h1>Reservation unavailable</h1>
+    <p>{{errorMessage}}</p>
+    <button mat-flat-button color="primary" type="button" (click)="searchAgain()">Search Again</button>
+  </mat-card>
+
+  <ng-container *ngIf="!isLoading && hold && !errorMessage">
+    <header class="checkout-header">
+      <div>
+        <p class="eyebrow">BOOKING CHECKOUT</p>
+        <h1>Review your stay</h1>
+        <p class="subtitle">Your room is temporarily reserved.</p>
+      </div>
+      <div class="timer" [class.expired]="isExpired">
+        <mat-icon>{{isExpired ? 'timer_off' : 'schedule'}}</mat-icon>
+        <span *ngIf="!isExpired">{{countdown}}</span>
+        <span *ngIf="isExpired">Reservation expired</span>
+      </div>
+    </header>
+
+    <mat-card class="summary-card">
+      <div class="summary-main">
+        <p class="eyebrow">STAY SUMMARY</p>
+        <h2>{{hold.hotelName || 'Hotel'}}</h2>
+        <p class="muted"><mat-icon>location_on</mat-icon>{{hold.location || 'Location unavailable'}}</p>
+        <h3>{{hold.roomType || 'Selected room'}}</h3>
+      </div>
+      <div class="details-grid">
+        <div><span>Check-in</span><strong>{{hold.checkIn}}</strong></div>
+        <div><span>Check-out</span><strong>{{hold.checkOut}}</strong></div>
+        <div><span>Guests</span><strong>{{hold.guests}}</strong></div>
+        <div><span>Number of nights</span><strong>{{hold.numberOfNights}}</strong></div>
+      </div>
+    </mat-card>
+
+    <mat-card class="payment-card">
+      <div><span class="label">Price per night</span><strong>{{hold.pricePerNight | currency:'INR':'symbol':'1.0-0'}}</strong></div>
+      <div><span class="label">Total amount</span><strong>{{hold.totalAmount | currency:'INR':'symbol':'1.0-0'}}</strong></div>
+      <button mat-flat-button color="primary" type="button" disabled>
+        <mat-icon>lock</mat-icon>Payment unavailable
+      </button>
+    </mat-card>
+
+    <p class="expired-note" *ngIf="isExpired"><mat-icon>info</mat-icon>Reservation expired. Search again to choose another stay.</p>
+    <button mat-stroked-button type="button" (click)="searchAgain()">Search Again</button>
+  </ng-container>
+</main>

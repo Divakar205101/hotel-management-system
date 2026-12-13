@@ -1,0 +1,14 @@
+<p-card class="upcoming-card">
+  <ng-template pTemplate="header">
+    <div class="media"><img [src]="booking.image" alt="hotel" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22200%22%3E%3Crect width=%22100%25%22 height=%22100%25%22 fill=%22%23eef2ff%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23728bd6%22 font-family=%22Inter,Arial%22 font-size=%2218%22%3EHotel Image%3C/text%3E%3C/svg%3E'"></div>
+  </ng-template>
+  <div class="content">
+    <h3>{{booking.hotelName}}</h3>
+    <p class="muted">{{booking.location}}</p>
+    <p><strong>Status:</strong> {{booking.status}}</p>
+    <p><strong>Check-in:</strong> {{booking.checkIn}}</p>
+    <p><strong>Check-out:</strong> {{booking.checkOut}}</p>
+    <p><strong>Guests:</strong> {{booking.guests}}</p>
+    <button pButton class="p-button-text">View Booking</button>
+  </div>
+</p-card>
