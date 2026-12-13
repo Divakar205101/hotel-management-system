@@ -1,0 +1,18 @@
+.customer-header{
+	position:sticky;
+	top:18px;
+	z-index:20;
+	backdrop-filter: blur(6px);
+	background: rgba(255,255,255,0.6);
+	padding:12px 16px;
+	border-radius:12px;
+	display:flex;
+	align-items:center;
+	justify-content:space-between;
+	box-shadow: 0 4px 18px rgba(15,23,42,0.04);
+}
+.customer-header .title{margin:0;font-size:20px;color:#0f172a;font-weight:700}
+.customer-header .breadcrumb{font-size:13px;color:var(--muted)}
+.icon-btn{background:transparent;border:0;padding:8px;border-radius:10px;cursor:pointer;color:var(--muted)}
+.user .name{font-weight:700}
+.membership{color:var(--primary);font-weight:600;font-size:12px}

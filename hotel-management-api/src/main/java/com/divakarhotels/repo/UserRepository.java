@@ -3,7 +3,8 @@ package com.divakarhotels.repo;
 import java.util.Optional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.stereotype.Repository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 
 import com.divakarhotels.domain.User;
 
@@ -21,7 +22,13 @@ public interface UserRepository extends JpaRepository<User, Long> {
      */
     Optional<User> findByEmailIgnoreCase(String email);
 
-    Optional<User> findByEmail(String email);
+    @Query("""
+    	    SELECT u
+    	    FROM User u
+    	    JOIN FETCH u.role
+    	    WHERE u.email = :email
+    	""")
+    	Optional<User> findByEmailWithRole(@Param("email") String email);
 
     /**
      * Finds a user by phone number.

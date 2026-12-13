@@ -1,0 +1,198 @@
+<div class="dashboard-root" [class.sidebar-collapsed]="isCollapsed">
+  <mat-card class="sidebar" [class.collapsed]="isCollapsed">
+    <div class="sidebar-top">
+      <div class="brand">
+        <div class="logo">HotelMS</div>
+        <button mat-icon-button type="button" class="sidebar-toggle" (click)="isCollapsed = !isCollapsed"
+          [attr.aria-label]="isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'"
+          [matTooltip]="isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'">
+          <mat-icon fontSet="material-symbols-outlined">{{isCollapsed ? 'chevron_right' : 'chevron_left'}}</mat-icon>
+        </button>
+      </div>
+      <nav class="nav" aria-label="Customer navigation">
+        <ng-container *ngFor="let section of ['MAIN', 'PERSONAL', 'ACCOUNT']">
+          <div class="section-label">{{section}}</div>
+          <a *ngFor="let item of menu" [hidden]="item.section !== section" [routerLink]="item.path"
+            routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" class="nav-item"
+            [matTooltip]="isCollapsed ? item.label : ''" matTooltipPosition="right">
+            <mat-icon fontSet="material-symbols-outlined">{{item.icon}}</mat-icon>
+            <span class="label">{{item.label}}</span>
+          </a>
+        </ng-container>
+      </nav>
+    </div>
+    <div class="sidebar-bottom">
+      <div class="profile">
+        <span class="profile-avatar"><mat-icon fontSet="material-symbols-outlined">person</mat-icon></span>
+        <span class="profile-info"><strong>John Doe</strong><small>Guest</small></span>
+        <mat-icon class="profile-arrow" fontSet="material-symbols-outlined">expand_more</mat-icon>
+      </div>
+      <a class="nav-item logout" [matTooltip]="isCollapsed ? 'Logout' : ''">
+        <mat-icon fontSet="material-symbols-outlined">logout</mat-icon><span class="label">Logout</span>
+      </a>
+    </div>
+  </mat-card>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="left">
+        <button mat-icon-button type="button" class="mobile-menu" aria-label="Open navigation">
+          <mat-icon fontSet="material-symbols-outlined">menu</mat-icon>
+        </button>
+        <div class="global-search">
+          <mat-icon fontSet="material-symbols-outlined">search</mat-icon>
+          <input type="search" placeholder="Search rooms, bookings, guests..." aria-label="Global search">
+        </div>
+      </div>
+      <div class="right">
+        <button mat-icon-button class="icon-btn" aria-label="notifications">
+          <mat-icon fontSet="material-symbols-outlined">notifications_none</mat-icon>
+        </button>
+        <button mat-icon-button class="icon-btn" aria-label="support"><mat-icon fontSet="material-symbols-outlined">help_outline</mat-icon></button>
+        <div class="user">
+          <span class="avatar"><mat-icon fontSet="material-symbols-outlined">person</mat-icon></span>
+          <div class="user-info">
+            <div class="name">John Doe</div>
+            <div class="membership">Gold</div>
+          </div>
+          <mat-icon class="user-arrow" fontSet="material-symbols-outlined">expand_more</mat-icon>
+        </div>
+      </div>
+    </header>
+
+    <section class="content" *ngIf="isSearchPage; else nonSearchContent">
+      <section class="search-page">
+        <div class="page-header">
+          <p class="eyebrow">Search Rooms</p>
+          <h1>Find your perfect stay</h1>
+        </div>
+
+        <mat-card class="search-card" appearance="outlined">
+          <app-room-search></app-room-search>
+        </mat-card>
+      </section>
+    </section>
+
+    <ng-template #nonSearchContent>
+      <section class="content" *ngIf="isSearchResultsPage; else dashboardContent">
+        <app-search-results></app-search-results>
+      </section>
+    </ng-template>
+
+    <ng-template #dashboardContent>
+      <section class="content">
+        <section class="welcome">
+          <div class="greeting">
+            <h1>Welcome back, John! <span class="wave">👋</span></h1>
+            <p>Plan your next stay and enjoy exclusive offers.</p>
+          </div>
+        </section>
+
+        <section class="grid">
+          <div class="left-col">
+            <div class="upcoming card">
+              <div class="card-media">
+                <img src="/assets/images/hotel-bg.png" alt="Seaside Resort">
+              </div>
+              <div class="card-body">
+                <h3>Seaside Resort</h3>
+                <p class="muted">Malibu, CA</p>
+                <span class="status-badge"><mat-icon fontSet="material-symbols-outlined">check_circle</mat-icon>Confirmed</span>
+                <div class="stay-dates"><p><span>Check-in</span><strong>Aug 20, 2026</strong></p><p><span>Check-out</span><strong>Aug 25, 2026</strong></p></div>
+                <div class="card-actions">
+                  <button class="btn outline">View Booking</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="stats-row">
+              <div class="stat card"><span class="stat-icon"><mat-icon fontSet="material-symbols-outlined">calendar_month</mat-icon></span>
+                <div class="stat-value">12</div>
+                <div class="stat-label">Total Bookings</div>
+              </div>
+              <div class="stat card"><span class="stat-icon"><mat-icon fontSet="material-symbols-outlined">card_giftcard</mat-icon></span>
+                <div class="stat-value">2,400</div>
+                <div class="stat-label">Reward Points</div>
+              </div>
+              <div class="stat card"><span class="stat-icon"><mat-icon fontSet="material-symbols-outlined">favorite</mat-icon></span>
+                <div class="stat-value">6</div>
+                <div class="stat-label">Wishlist</div>
+              </div>
+              <div class="stat card"><span class="stat-icon"><mat-icon fontSet="material-symbols-outlined">local_offer</mat-icon></span>
+                <div class="stat-value">3</div>
+                <div class="stat-label">Available Offers</div>
+              </div>
+            </div>
+
+            <div class="recent card">
+              <h3>Recent Booking History</h3>
+              <ul class="booking-list">
+                <li>
+                  <div class="b-left">
+                    <div class="b-hotel">Mountain Lodge</div>
+                    <div class="muted">Aspen, CO</div>
+                  </div>
+                  <div class="b-right">
+                    <div class="muted">Jul 1 - Jul 4</div>
+                    <div class="price">$420</div>
+                  </div>
+                </li>
+                <li>
+                  <div class="b-left">
+                    <div class="b-hotel">City Central Hotel</div>
+                    <div class="muted">New York, NY</div>
+                  </div>
+                  <div class="b-right">
+                    <div class="muted">Jun 10 - Jun 12</div>
+                    <div class="price">$260</div>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <aside class="right-col">
+            <div class="featured card">
+              <h3>Featured Rooms</h3>
+              <div class="room-list">
+                <div class="room">
+                  <img src="/assets/images/hotel-bg.png" alt="Deluxe Ocean View">
+                  <div class="room-body">
+                    <div class="room-title">Deluxe Ocean View</div>
+                    <div class="muted">$220 / night • 2 guests</div>
+                    <div class="room-actions">
+                      <button class="btn sm">View Details</button>
+                      <button class="icon-fav" aria-label="favorite"><mat-icon fontSet="material-symbols-outlined">favorite_border</mat-icon></button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="room">
+                  <img src="/assets/images/hotel-bg.png" alt="City Suite">
+                  <div class="room-body">
+                    <div class="room-title">City Suite</div>
+                    <div class="muted">$150 / night • 3 guests</div>
+                    <div class="room-actions">
+                      <button class="btn sm">View Details</button>
+                      <button class="icon-fav" aria-label="favorite"><mat-icon fontSet="material-symbols-outlined">favorite_border</mat-icon></button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="benefits card">
+              <h3>Benefits</h3>
+              <ul>
+                  <li><mat-icon fontSet="material-symbols-outlined">verified</mat-icon>Best Price Guarantee</li>
+                  <li><mat-icon fontSet="material-symbols-outlined">event_available</mat-icon>Free Cancellation</li>
+                  <li><mat-icon fontSet="material-symbols-outlined">support_agent</mat-icon>24/7 Support</li>
+                  <li><mat-icon fontSet="material-symbols-outlined">lock</mat-icon>Secure Payments</li>
+              </ul>
+            </div>
+          </aside>
+        </section>
+      </section>
+    </ng-template>
+  </main>
+</div>

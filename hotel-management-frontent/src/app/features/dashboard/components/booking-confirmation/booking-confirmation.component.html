@@ -1,0 +1,34 @@
+<main class="confirmation-page">
+  <mat-spinner *ngIf="isLoading" diameter="42" aria-label="Confirming booking"></mat-spinner>
+
+  <mat-card class="state-card error" *ngIf="!isLoading && errorMessage">
+    <mat-icon>error_outline</mat-icon>
+    <h1>Booking confirmation unavailable</h1>
+    <p>{{errorMessage}}</p>
+    <button mat-stroked-button type="button" (click)="viewBookings()">My Bookings</button>
+  </mat-card>
+
+  <mat-card class="confirmation-card" *ngIf="!isLoading && confirmation">
+    <div class="success-icon"><mat-icon>check</mat-icon></div>
+    <p class="eyebrow">HOTELMS BOOKING</p>
+    <h1>Booking Confirmed</h1>
+    <p class="intro">Your stay is confirmed. We look forward to welcoming you.</p>
+
+    <section class="stay">
+      <h2>{{confirmation.hotelName || 'Hotel'}}</h2>
+      <p class="room-type">{{confirmation.roomType || 'Selected room'}}</p>
+      <div class="details-grid">
+        <div><span>Check-in</span><strong>{{confirmation.checkIn}}</strong></div>
+        <div><span>Check-out</span><strong>{{confirmation.checkOut}}</strong></div>
+        <div><span>Guests</span><strong>{{confirmation.guests}}</strong></div>
+        <div><span>Booking ID</span><strong>{{confirmation.bookingId}}</strong></div>
+      </div>
+    </section>
+
+    <div class="total"><span>Total amount</span><strong>{{confirmation.totalAmount | currency:'INR':'symbol':'1.0-0'}}</strong></div>
+    <div class="actions">
+      <button mat-flat-button color="primary" type="button" (click)="viewBooking()"><mat-icon>visibility</mat-icon>View Booking</button>
+      <button mat-stroked-button type="button" (click)="viewBookings()"><mat-icon>calendar_month</mat-icon>My Bookings</button>
+    </div>
+  </mat-card>
+</main>

@@ -1,0 +1,7 @@
+.upcoming-card{display:flex;gap:16px;align-items:flex-start}
+.upcoming-card .media img{width:240px;height:140px;object-fit:cover;border-radius:12px}
+.upcoming-card .content{padding-top:0}
+.muted{color:var(--muted)}
+
+.upcoming-card h3{font-size:22px;margin-bottom:6px}
+.upcoming-card p{margin:6px 0}

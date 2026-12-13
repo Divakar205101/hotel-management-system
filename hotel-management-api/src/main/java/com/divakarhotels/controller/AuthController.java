@@ -52,7 +52,7 @@ public class AuthController {
                     .path("/api/v1/auth/login")
                     .fieldErrors(java.util.Map.of())
                     .build();
-
+            ex.printStackTrace();  
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(error);
         }
     }

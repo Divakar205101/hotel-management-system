@@ -1,0 +1,18 @@
+<form class="room-search d-flex align-items-center gap-2" (ngSubmit)="search()" novalidate>
+  <div class="city-field">
+    <input type="text" placeholder="City / Location" [ngModel]="destination" (ngModelChange)="onCityInput($event)" name="destination" class="flex-grow-1 form-control" required autocomplete="off" />
+    <div class="city-suggestions" *ngIf="citySuggestions.length">
+      <button type="button" *ngFor="let city of citySuggestions" (click)="selectCity(city)">
+        {{city.cityName}}<span *ngIf="city.state">, {{city.state}}</span><small>{{city.country}}</small>
+      </button>
+    </div>
+  </div>
+  <input type="date" [(ngModel)]="checkIn" name="checkIn" class="form-control" required />
+  <input type="date" [(ngModel)]="checkOut" name="checkOut" class="form-control" required />
+  <select [(ngModel)]="guests" name="guests" class="form-select">
+    <option *ngFor="let g of guestOptions" [ngValue]="g.value">{{g.label}}</option>
+  </select>
+  <button type="submit" class="btn btn-primary" [disabled]="isLoading"><mat-icon>search</mat-icon>{{isLoading ? 'Searching...' : 'Search'}}</button>
+  <span class="loading-message" *ngIf="isLoading">Searching hotels...</span>
+  <span class="error-message" *ngIf="errorMessage">{{errorMessage}}</span>
+</form>

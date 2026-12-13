@@ -1,0 +1,15 @@
+<div class="history-list card">
+  <ul>
+    <li *ngFor="let h of history" class="history-item d-flex align-items-center gap-3">
+      <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=200&q=60&auto=format&fit=crop" alt="thumb" class="thumb" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22120%22 height=%2280%22%3E%3Crect width=%22100%25%22 height=%22100%25%22 fill=%22%23eef2ff%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23728bd6%22 font-family=%22Inter,Arial%22 font-size=%2212%22%3EThumb%3C/text%3E%3C/svg%3E'">
+      <div class="flex-grow-1">
+        <div class="hotel">{{h.hotelName}}</div>
+        <div class="muted">{{h.location}}</div>
+      </div>
+      <div class="meta text-end">
+        <div class="muted">{{h.checkIn}} - {{h.checkOut}}</div>
+        <div class="price">₹{{h.price}}</div>
+      </div>
+    </li>
+  </ul>
+</div>

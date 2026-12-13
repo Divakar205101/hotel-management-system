@@ -1,0 +1,314 @@
+:host {
+    display: block;
+    min-height: 100svh;
+}
+
+.registration-page {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    min-height: 100svh;
+    background: #f7f8fb;
+}
+
+.brand-panel {
+    position: relative;
+    display: flex;
+    min-height: 100svh;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 64px clamp(32px, 7vw, 104px);
+    color: #fff;
+    background-image: linear-gradient(115deg, rgba(14, 24, 42, .78), rgba(17, 33, 54, .38)),
+        url('/assets/images/hotel-bg.png');
+    background-position: center;
+    background-size: cover;
+}
+
+.brand-content,
+.brand-caption {
+    position: relative;
+    z-index: 1;
+}
+
+.brand-content {
+    width: min(100%, 560px);
+    margin-top: -12px;
+}
+
+.brand-eyebrow,
+.form-eyebrow {
+    display: inline-block;
+    margin-bottom: 16px;
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .18em;
+}
+
+.brand-eyebrow {
+    color: #f2d6a5;
+}
+
+.brand-content h1 {
+    max-width: 520px;
+    margin: 0 0 18px;
+    color: inherit;
+    font-size: clamp(2.4rem, 4vw, 4rem);
+    font-weight: 750;
+    letter-spacing: -.045em;
+    line-height: 1.08;
+}
+
+.brand-content p {
+    max-width: 450px;
+    margin: 0;
+    color: rgba(255, 255, 255, .88);
+    font-size: clamp(1rem, 1.35vw, 1.2rem);
+    line-height: 1.7;
+}
+
+.brand-caption {
+    position: absolute;
+    bottom: 34px;
+    left: clamp(32px, 7vw, 104px);
+    color: rgba(255, 255, 255, .78);
+    font-size: .8rem;
+    letter-spacing: .06em;
+}
+
+.form-panel {
+    display: flex;
+    min-width: 0;
+    min-height: 100svh;
+    align-items: center;
+    justify-content: center;
+    padding: 28px clamp(24px, 5vw, 72px);
+}
+
+.register-card {
+    width: 100%;
+    max-width: 480px;
+    border: 1px solid rgba(30, 41, 59, .07);
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 22px 65px rgba(27, 39, 58, .12);
+    padding: 0;
+}
+
+.register-card .card-body {
+    padding: 30px 34px 26px;
+}
+
+.form-heading {
+    margin-bottom: 18px;
+}
+
+.form-eyebrow {
+    margin-bottom: 7px;
+    color: #b47c38;
+    font-size: .68rem;
+}
+
+.form-heading h2 {
+    margin: 0 0 5px;
+    color: #172235;
+    font-size: 1.65rem;
+    font-weight: 750;
+    letter-spacing: -.035em;
+}
+
+.form-heading p {
+    margin: 0;
+    color: #748094;
+    font-size: .91rem;
+}
+
+.field-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 16px;
+    row-gap: 12px;
+}
+
+.form-field {
+    min-width: 0;
+}
+
+.password-field {
+    grid-column: 1 / -1;
+}
+
+.form-label {
+    margin-bottom: 5px;
+    color: #344054;
+    font-size: .81rem;
+    font-weight: 650;
+}
+
+.form-control {
+    min-height: 42px;
+    border: 1px solid #dfe4ec;
+    border-radius: 9px;
+    background-color: #fff;
+    color: #172235;
+    font-size: .88rem;
+    transition: border-color .16s ease, box-shadow .16s ease;
+}
+
+.form-control::placeholder {
+    color: #a0a9b8;
+}
+
+.form-control:focus {
+    border-color: #bb8b51;
+    box-shadow: 0 0 0 .2rem rgba(187, 139, 81, .15);
+}
+
+.form-control[aria-invalid='true'] {
+    border-color: #dc3545;
+}
+
+.field-error {
+    display: block;
+    margin-top: 4px;
+    color: #b42318;
+    font-size: .72rem;
+}
+
+.alert {
+    margin-bottom: 14px;
+    padding: 10px 12px;
+    border-radius: 9px;
+    font-size: .83rem;
+}
+
+.submit-button {
+    display: flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    width: 100%;
+    margin-top: 18px;
+    border: 0;
+    border-radius: 9px;
+    background: #173a56;
+    font-size: .91rem;
+    font-weight: 650;
+    transition: background-color .18s ease;
+}
+
+.submit-button:focus-visible,
+.login-prompt a:focus-visible {
+    outline: 3px solid rgba(187, 139, 81, .45);
+    outline-offset: 3px;
+}
+
+.submit-button:disabled {
+    cursor: not-allowed;
+    opacity: .75;
+}
+
+.login-prompt {
+    margin: 16px 0 0;
+    color: #667085;
+    font-size: .83rem;
+    text-align: center;
+}
+
+.login-prompt a {
+    color: #173a56;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.login-prompt a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 991.98px) {
+    .registration-page {
+        grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+    }
+
+    .brand-panel {
+        padding-right: 36px;
+        padding-left: 36px;
+    }
+
+    .brand-caption {
+        left: 36px;
+    }
+
+    .form-panel {
+        padding: 24px;
+    }
+}
+
+@media (max-width: 700px) {
+    .registration-page {
+        display: block;
+        min-height: 100svh;
+    }
+
+    .brand-panel {
+        min-height: 200px;
+        padding: 32px 26px;
+        justify-content: flex-start;
+        background-position: center 45%;
+    }
+
+    .brand-content {
+        margin: 0;
+    }
+
+    .brand-eyebrow {
+        margin-bottom: 8px;
+    }
+
+    .brand-content h1 {
+        margin-bottom: 8px;
+        font-size: clamp(1.8rem, 8vw, 2.4rem);
+    }
+
+    .brand-content p {
+        max-width: 430px;
+        font-size: .9rem;
+        line-height: 1.5;
+    }
+
+    .brand-caption {
+        display: none;
+    }
+
+    .form-panel {
+        min-height: auto;
+        padding: 22px 16px 30px;
+    }
+
+    .register-card {
+        max-width: 500px;
+    }
+
+    .register-card .card-body {
+        padding: 24px 22px 22px;
+    }
+}
+
+@media (max-width: 420px) {
+    .field-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .password-field {
+        grid-column: auto;
+    }
+}
+
+@media (max-height: 680px) and (min-width: 701px) {
+    .registration-page,
+    .brand-panel,
+    .form-panel {
+        min-height: 680px;
+    }
+}

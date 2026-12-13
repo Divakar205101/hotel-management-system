@@ -1,0 +1,46 @@
+<div class="page-root">
+  <app-customer-sidebar></app-customer-sidebar>
+  <div class="content">
+    <app-customer-header></app-customer-header>
+
+    <div class="container">
+      <!-- Hero + integrated search -->
+      <section class="hero-grid">
+        <div class="hero-left">
+          <app-welcome-banner></app-welcome-banner>
+          <div class="mt-3">
+            <app-room-search></app-room-search>
+          </div>
+        </div>
+        <div class="hero-right">
+          <app-statistics-cards></app-statistics-cards>
+        </div>
+      </section>
+
+      <!-- Main two-column area -->
+      <section class="main-grid">
+        <main class="main-col">
+          <div class="mt-4">
+            <app-upcoming-booking></app-upcoming-booking>
+          </div>
+
+          <div class="mt-4">
+            <h3 class="section-title">Featured Rooms</h3>
+            <app-featured-rooms></app-featured-rooms>
+          </div>
+        </main>
+
+        <aside class="side-col">
+          <div class="mt-4">
+            <h3 class="section-title">Recent Bookings</h3>
+            <app-booking-history></app-booking-history>
+          </div>
+
+          <div class="mt-4">
+            <app-benefits-section></app-benefits-section>
+          </div>
+        </aside>
+      </section>
+    </div>
+  </div>
+</div>

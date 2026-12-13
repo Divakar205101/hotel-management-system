@@ -1,0 +1,41 @@
+<section class="search-results">
+  <header class="results-header">
+    <div>
+      <p class="eyebrow">HOTEL SEARCH</p>
+      <h1>Available hotels</h1>
+      <div class="criteria" *ngIf="query() as searchQuery">
+        <span><mat-icon>location_on</mat-icon> {{searchQuery.cityName}}</span>
+        <span><mat-icon>calendar_month</mat-icon> {{searchQuery.checkIn}}</span>
+        <span><mat-icon>event</mat-icon> {{searchQuery.checkOut}}</span>
+        <span><mat-icon>group</mat-icon> {{searchQuery.guests}} guest{{searchQuery.guests === 1 ? '' : 's'}}</span>
+      </div>
+    </div>
+    <strong class="count" *ngIf="!isLoading() && !errorMessage()">{{results().length}} hotel{{results().length === 1 ? '' : 's'}} found</strong>
+  </header>
+  <mat-spinner *ngIf="isLoading()" diameter="36" aria-label="Loading rooms"></mat-spinner>
+  <p class="message error" *ngIf="!isLoading() && errorMessage()">{{errorMessage()}}</p>
+  <p class="message" *ngIf="!isLoading() && !errorMessage() && results().length === 0">
+    No hotels found in {{query()?.cityName || 'this city'}}.
+  </p>
+  <div class="result-grid" *ngIf="!isLoading() && !errorMessage()">
+    <mat-card class="result-card" *ngFor="let result of results()">
+      <div class="image-panel">
+        <img class="hotel-image" [src]="staticHotelImage" [alt]="result.hotelName">
+        <span class="service-badge"><mat-icon>room_service</mat-icon> OYO-Serviced</span>
+      </div>
+      <div class="result-content">
+        <h2>{{result.hotelName}}</h2>
+        <p class="location"><mat-icon>location_on</mat-icon>{{result.address}}, {{result.cityName}}<span *ngIf="result.state">, {{result.state}}</span></p>
+        <p class="country">{{result.country}}</p>
+      </div>
+      <div class="booking-panel">
+        <div class="price" *ngIf="result.pricePerNight !== null"><strong>{{result.pricePerNight | currency:'INR':'symbol':'1.0-0'}}</strong><span>per night</span></div>
+        <div class="actions">
+          <button mat-stroked-button type="button" (click)="viewDetails(result)">View Details</button>
+          <button mat-flat-button color="primary" type="button" (click)="bookNow(result)">Book Now</button>
+        </div>
+      </div>
+    </mat-card>
+  </div>
+</section> 
+ 
